@@ -273,7 +273,9 @@ function mountShell() {
             <header class="border-b border-border-subtle bg-surface px-4 py-3 lg:hidden">
                 <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
                     <button id="mobile-header-home-btn" type="button" class="flex min-w-0 items-center gap-2.5 text-left">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-sm font-bold text-white shadow-xs">WN</div>
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-white p-1 shadow-xs">
+                            <img src="/images/washnote-logo.png" alt="Logo WashNote" width="26" height="26" class="h-full w-full object-contain" />
+                        </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2">
                                 <span class="truncate text-sm font-bold leading-tight text-ink">GALIROSO WASH</span>
@@ -296,7 +298,9 @@ function mountShell() {
             <aside class="hidden border-r border-border-subtle bg-surface lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:overflow-y-auto">
                 <div class="border-b border-border-subtle px-5 py-4">
                     <div class="flex items-center gap-2.5">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-sm font-bold text-white shadow-xs">WN</div>
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-white p-1 shadow-xs">
+                            <img src="/images/washnote-logo.png" alt="Logo WashNote" width="26" height="26" class="h-full w-full object-contain" />
+                        </div>
                         <div>
                             <div class="text-sm font-bold leading-tight text-ink">WashNote POS</div>
                             <div class="text-[11px] font-medium text-ink-muted">GALIROSO WASH</div>

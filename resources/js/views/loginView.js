@@ -22,8 +22,8 @@ export function mountLoginView(container, authNotice, onLoggedIn) {
             <div class="flex min-h-screen flex-col justify-center bg-app-bg px-4 py-8 sm:px-6 sm:py-10">
                 <div class="mx-auto w-full max-w-md">
                     <div data-motion-card class="mb-6 text-center">
-                        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white shadow-xs">
-                            WN
+                        <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-border-subtle bg-white p-2 shadow-xs">
+                            <img src="/images/washnote-logo.png" alt="Logo WashNote" width="46" height="46" class="h-full w-full object-contain" />
                         </div>
                         <p class="text-xs font-bold tracking-widest text-primary">GALIROSO WASH POS</p>
                         <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-ink">Selamat Datang</h1>
