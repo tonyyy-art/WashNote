@@ -91,7 +91,7 @@ export function mountOrdersListView(container) {
                     actionsHtml: '<button id="orders-new-btn" type="button" class="wn-btn-primary w-full sm:w-auto">+ Buat Pesanan</button>',
                 })}
 
-                <div data-motion-card class="wn-card p-4">
+                <div data-motion-card class="wn-card p-4 sm:p-5">
                     <form id="orders-filter-form" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 lg:items-end">
                         <div class="sm:col-span-2 lg:col-span-2">
                             <label for="ord-search" class="wn-label">Nota / Plat Nomor</label>
@@ -139,7 +139,7 @@ export function mountOrdersListView(container) {
                 ${errorObj && items.length > 0 ? renderErrorAlert(errorObj) : ''}
 
                 <div data-motion-reveal class="wn-card overflow-hidden">
-                    ${isLoading ? renderLoadingState('Memuat daftar pesanan...') : errorObj && items.length === 0 ? `
+                    ${isLoading ? `<div class="p-4 sm:p-5">${renderLoadingState('Memuat daftar pesanan...', { variant: 'list', rows: 4 })}</div>` : errorObj && items.length === 0 ? `
                         <div class="p-4">
                             ${renderEmptyState({
                                 kind: 'error',
@@ -158,10 +158,11 @@ export function mountOrdersListView(container) {
                             })}
                         </div>
                     ` : items.length === 0 ? `
-                        <div class="p-4">
+                        <div class="p-4 sm:p-5">
                             ${renderEmptyState({
                                 kind: 'empty',
                                 title: 'Belum ada pesanan tercatat',
+                                message: 'Pesanan yang baru dibuat akan muncul di halaman ini.',
                                 actionsHtml: '<button id="orders-empty-new-btn" type="button" class="wn-btn-primary">+ Buat Pesanan</button>',
                             })}
                         </div>
@@ -195,7 +196,7 @@ export function mountOrdersListView(container) {
                                                 type="button"
                                                 data-view-order="${order.id_pesanan}"
                                                 data-view-tab="detail"
-                                                class="wn-btn-secondary min-h-[36px] flex-1 px-3 py-1.5 text-xs"
+                                                class="wn-btn-secondary min-h-[40px] flex-1 px-3 py-1.5 text-xs"
                                             >
                                                 Detail
                                             </button>
@@ -204,7 +205,7 @@ export function mountOrdersListView(container) {
                                                     type="button"
                                                     data-view-order="${order.id_pesanan}"
                                                     data-view-tab="edit"
-                                                    class="inline-flex min-h-[36px] flex-1 items-center justify-center rounded-lg border border-accent-border bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent transition active:scale-[0.985] hover:bg-teal-100/70"
+                                                    class="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-lg border border-accent-border bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent transition active:scale-[0.985] hover:bg-teal-100/70"
                                                 >
                                                     Ubah
                                                 </button>
@@ -214,7 +215,7 @@ export function mountOrdersListView(container) {
                                                     type="button"
                                                     data-view-order="${order.id_pesanan}"
                                                     data-view-tab="payment"
-                                                    class="wn-btn-primary min-h-[36px] flex-1 px-3 py-1.5 text-xs"
+                                                    class="wn-btn-primary min-h-[40px] flex-1 px-3 py-1.5 text-xs"
                                                 >
                                                     Bayar
                                                 </button>
@@ -246,19 +247,19 @@ export function mountOrdersListView(container) {
 
                                         return `
                                             <tr class="hover:bg-app-bg/50">
-                                                <td class="px-4 py-3">
-                                                    <div class="font-mono font-bold ${isCancelled ? 'text-ink-muted line-through' : 'text-ink'}">${escapeHtml(order.nomor_nota || `#${order.id_pesanan}`)}</div>
+                                                <td class="px-4 py-3.5">
+                                                    <div class="font-mono font-bold tabular-nums ${isCancelled ? 'text-ink-muted line-through' : 'text-ink'}">${escapeHtml(order.nomor_nota || `#${order.id_pesanan}`)}</div>
                                                     <div class="text-xs text-ink-muted">${escapeHtml(formatDateTimeWib(order.waktu_pesanan))}</div>
                                                 </td>
-                                                <td class="px-4 py-3">
+                                                <td class="px-4 py-3.5">
                                                     <div class="text-xs font-medium text-ink">${plates || '-'}</div>
                                                     ${order.catatan ? `<div class="mt-0.5 text-xs text-ink-muted">${escapeHtml(order.catatan)}</div>` : ''}
                                                     ${isCancelled && order.alasan_pembatalan ? `<div class="mt-1 text-xs font-medium text-danger">Alasan batal: ${escapeHtml(order.alasan_pembatalan)}</div>` : ''}
                                                 </td>
-                                                <td class="px-4 py-3">${badgePesanan(order.status_pesanan)}</td>
-                                                <td class="px-4 py-3">${badgePembayaran(order.pembayaran?.status_pembayaran || 'belum_dibayar')}</td>
-                                                <td class="px-4 py-3 text-right font-bold tabular-nums ${isCancelled ? 'text-ink-muted line-through' : 'text-ink'}">${escapeHtml(formatRupiah(order.total_harga))}</td>
-                                                <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                                                <td class="px-4 py-3.5">${badgePesanan(order.status_pesanan)}</td>
+                                                <td class="px-4 py-3.5">${badgePembayaran(order.pembayaran?.status_pembayaran || 'belum_dibayar')}</td>
+                                                <td class="px-4 py-3.5 text-right font-bold tabular-nums ${isCancelled ? 'text-ink-muted line-through' : 'text-ink'}">${escapeHtml(formatRupiah(order.total_harga))}</td>
+                                                <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-1.5">
                                                     <button
                                                         type="button"
                                                         data-view-order="${order.id_pesanan}"
@@ -282,7 +283,7 @@ export function mountOrdersListView(container) {
                                                             type="button"
                                                             data-view-order="${order.id_pesanan}"
                                                             data-view-tab="payment"
-                                                            class="rounded-lg bg-brand-navy px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-navy-hover"
+                                                            class="rounded-lg bg-primary px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-primary-hover"
                                                         >
                                                             Bayar
                                                         </button>
@@ -614,7 +615,7 @@ export function mountOrderCreateView(container) {
                 ` : ''}
 
                 ${isLoadingCatalog ? `
-                    <div class="wn-card">${renderLoadingState('Memuat katalog & tarif aktif...')}</div>
+                    ${renderLoadingState('Memuat formulir pesanan...', { variant: 'detail' })}
                 ` : errorObj && catalog.kategori_kendaraan.length === 0 ? `
                     ${renderEmptyState({
                         kind: 'error',
@@ -650,7 +651,7 @@ export function mountOrderCreateView(container) {
                             <button
                                 id="add-vehicle-btn"
                                 type="button"
-                                class="flex min-h-[44px] w-full items-center justify-center rounded-2xl border-2 border-dashed border-border-subtle bg-surface px-4 py-3 text-sm font-semibold text-accent transition active:scale-[0.99] hover:border-accent hover:bg-accent-soft/40"
+                                class="flex min-h-[44px] w-full items-center justify-center rounded-2xl border-2 border-dashed border-border-subtle bg-surface px-4 py-3 text-sm font-semibold text-primary transition active:scale-[0.99] hover:border-primary hover:bg-primary-soft/50"
                             >
                                 + Tambah Kendaraan
                             </button>
@@ -686,16 +687,16 @@ export function mountOrderCreateView(container) {
                                 </dl>
                                 <div class="mt-4 flex items-center justify-between">
                                     <span class="text-sm font-bold text-ink">Total Tagihan</span>
-                                    <span class="text-xl font-bold text-brand-navy tabular-nums">${escapeHtml(formatRupiah(preview.total))}</span>
+                                    <span class="text-xl font-bold text-primary tabular-nums">${escapeHtml(formatRupiah(preview.total))}</span>
                                 </div>
 
                                 ${parsedError.hasError ? `
-                                    <p class="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-danger">
-                                        Terdapat kesalahan input. Periksa kolom bertanda merah sebelum menyimpan.
+                                    <p class="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-danger">
+                                        Periksa kolom bertanda merah sebelum menyimpan pesanan.
                                     </p>
                                 ` : `
-                                    <p class="mt-3 rounded-lg bg-app-bg px-3 py-2 text-xs text-ink-muted">
-                                        Pembayaran dicatat di halaman Detail Pesanan.
+                                    <p class="mt-3 rounded-xl bg-app-bg px-3 py-2 text-xs text-ink-muted">
+                                        Pembayaran dicatat setelah pesanan disimpan.
                                     </p>
                                 `}
 

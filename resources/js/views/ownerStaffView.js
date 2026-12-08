@@ -86,7 +86,7 @@ export function mountOwnerStaffView(container) {
                         </div>
 
                         <div data-motion-reveal class="wn-card overflow-hidden">
-                            ${isLoading ? renderLoadingState('Memuat daftar kasir...') : errorObj && rows.length === 0 ? `
+                            ${isLoading ? `<div class="p-4 sm:p-5">${renderLoadingState('Memuat daftar kasir...', { variant: 'list', rows: 3 })}</div>` : errorObj && rows.length === 0 ? `
                                 <div class="p-4">
                                     ${renderEmptyState({
                                         kind: 'error',
@@ -118,7 +118,7 @@ export function mountOwnerStaffView(container) {
                                         <div class="space-y-3 p-4">
                                             <div class="flex items-start justify-between gap-2">
                                                 <div class="flex items-center gap-3 min-w-0">
-                                                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${row.status_aktif ? 'bg-accent-soft text-accent' : 'bg-slate-100 text-ink-muted'} text-xs font-bold">
+                                                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${row.status_aktif ? 'border-teal-200 bg-teal-50 text-teal-800' : 'border-slate-200 bg-slate-100 text-slate-600'} text-xs font-bold">
                                                         ${escapeHtml(getInitials(row.nama_lengkap))}
                                                     </div>
                                                     <div class="min-w-0">
@@ -129,9 +129,9 @@ export function mountOwnerStaffView(container) {
                                                 ${badgeStatusAktif(Boolean(row.status_aktif))}
                                             </div>
                                             <div class="flex flex-wrap gap-2">
-                                                <button type="button" data-k-action="edit" data-k-id="${row.id_pengguna}" class="wn-link inline-flex min-h-[34px] items-center rounded-md border border-accent-border bg-accent-soft px-3 text-xs">Edit Nama</button>
-                                                <button type="button" data-k-action="status" data-k-id="${row.id_pengguna}" class="inline-flex min-h-[34px] items-center rounded-md border border-amber-200 bg-amber-50 px-3 text-xs font-semibold text-warning hover:bg-amber-100">${row.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                                                <button type="button" data-k-action="reset" data-k-id="${row.id_pengguna}" class="inline-flex min-h-[34px] items-center rounded-md border border-border-subtle bg-surface px-3 text-xs font-semibold text-ink hover:bg-app-bg">Reset Sandi</button>
+                                                <button type="button" data-k-action="edit" data-k-id="${row.id_pengguna}" class="wn-link inline-flex min-h-[40px] items-center rounded-lg border border-accent-border bg-accent-soft px-3 text-xs">Edit Nama</button>
+                                                <button type="button" data-k-action="status" data-k-id="${row.id_pengguna}" class="inline-flex min-h-[40px] items-center rounded-lg border border-amber-200 bg-amber-50 px-3 text-xs font-semibold text-amber-800 hover:bg-amber-100">${row.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                                                <button type="button" data-k-action="reset" data-k-id="${row.id_pengguna}" class="inline-flex min-h-[40px] items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-semibold text-ink hover:bg-app-bg">Reset Sandi</button>
                                             </div>
                                         </div>
                                     `).join('')}
@@ -150,7 +150,7 @@ export function mountOwnerStaffView(container) {
                                                 <tr class="hover:bg-app-bg/50">
                                                     <td class="px-4 py-3">
                                                         <div class="flex items-center gap-3">
-                                                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${row.status_aktif ? 'bg-accent-soft text-accent' : 'bg-slate-100 text-ink-muted'} text-xs font-bold">
+                                                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${row.status_aktif ? 'border-teal-200 bg-teal-50 text-teal-800' : 'border-slate-200 bg-slate-100 text-slate-600'} text-xs font-bold">
                                                                 ${escapeHtml(getInitials(row.nama_lengkap))}
                                                             </div>
                                                             <div>
@@ -165,7 +165,7 @@ export function mountOwnerStaffView(container) {
                                                     <td class="px-4 py-3 text-right space-x-2.5 whitespace-nowrap">
                                                         <button type="button" data-k-action="edit" data-k-id="${row.id_pengguna}" class="wn-link text-xs">Edit Nama</button>
                                                         <button type="button" data-k-action="status" data-k-id="${row.id_pengguna}" class="text-xs font-semibold text-warning hover:text-amber-800">${row.status_aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                                                        <button type="button" data-k-action="reset" data-k-id="${row.id_pengguna}" class="text-xs font-semibold text-brand-navy hover:text-accent">Reset Sandi</button>
+                                                        <button type="button" data-k-action="reset" data-k-id="${row.id_pengguna}" class="text-xs font-semibold text-ink hover:text-primary">Reset Sandi</button>
                                                     </td>
                                                 </tr>
                                             `).join('')}
@@ -216,8 +216,8 @@ export function mountOwnerStaffView(container) {
             return `
                 <form id="kasir-edit-form" class="wn-card space-y-3.5 p-5">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-slate-900">Edit Akun @${escapeHtml(selected.username)}</h3>
-                        <button type="button" id="k-cancel-action" class="text-xs font-medium text-slate-500 hover:text-slate-800">Batal</button>
+                        <h3 class="text-sm font-bold text-ink">Edit Akun @${escapeHtml(selected.username)}</h3>
+                        <button type="button" id="k-cancel-action" class="text-xs font-medium text-ink-muted hover:text-ink">Batal</button>
                     </div>
                     <div>
                         <label for="edit-k-name" class="wn-label">Nama Lengkap</label>
@@ -233,10 +233,10 @@ export function mountOwnerStaffView(container) {
             return `
                 <form id="kasir-status-form" class="wn-card space-y-3.5 p-5">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-slate-900">${nextStatus ? 'Aktifkan' : 'Nonaktifkan'} @${escapeHtml(selected.username)}</h3>
-                        <button type="button" id="k-cancel-action" class="text-xs font-medium text-slate-500 hover:text-slate-800">Batal</button>
+                        <h3 class="text-sm font-bold text-ink">${nextStatus ? 'Aktifkan' : 'Nonaktifkan'} @${escapeHtml(selected.username)}</h3>
+                        <button type="button" id="k-cancel-action" class="text-xs font-medium text-ink-muted hover:text-ink">Batal</button>
                     </div>
-                    <p class="text-xs text-slate-500">${nextStatus ? 'Kasir dapat masuk kembali.' : 'Seluruh sesi aktif Kasir ini akan langsung dicabut.'}</p>
+                    <p class="text-xs text-ink-muted">${nextStatus ? 'Kasir dapat masuk kembali ke sistem.' : 'Kasir akan langsung keluar dan tidak dapat masuk sementara.'}</p>
                     <div>
                         <label for="status-k-alasan" class="wn-label">Alasan Perubahan Status (Min. 5 karakter)</label>
                         <input id="status-k-alasan" type="text" required minlength="5" class="wn-input" />
@@ -251,8 +251,8 @@ export function mountOwnerStaffView(container) {
         return `
             <form id="kasir-reset-form" class="wn-card space-y-3.5 p-5">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-bold text-slate-900">Reset Sandi @${escapeHtml(selected.username)}</h3>
-                    <button type="button" id="k-cancel-action" class="text-xs font-medium text-slate-500 hover:text-slate-800">Batal</button>
+                    <h3 class="text-sm font-bold text-ink">Reset Sandi @${escapeHtml(selected.username)}</h3>
+                    <button type="button" id="k-cancel-action" class="text-xs font-medium text-ink-muted hover:text-ink">Batal</button>
                 </div>
                 <div>
                     <label for="reset-k-pass" class="wn-label">Kata Sandi Baru (Min. 8 karakter)</label>
@@ -262,7 +262,7 @@ export function mountOwnerStaffView(container) {
                     <label for="reset-k-conf" class="wn-label">Konfirmasi Kata Sandi</label>
                     <input id="reset-k-conf" type="password" required minlength="8" class="wn-input" />
                 </div>
-                <button type="submit" ${isSubmitting ? 'disabled' : ''} class="wn-btn-dark w-full">Reset & Cabut Sesi</button>
+                <button type="submit" ${isSubmitting ? 'disabled' : ''} class="wn-btn-dark w-full">Reset Kata Sandi</button>
             </form>
         `;
     }
@@ -418,7 +418,7 @@ export function mountOwnerStaffView(container) {
                 if (isDisposed) {
                     return;
                 }
-                showToast('Password kasir berhasil direset.', 'success');
+                showToast('Kata sandi kasir berhasil direset.', 'success');
                 selectedKasirId = null;
                 modalMode = null;
                 isSubmitting = false;

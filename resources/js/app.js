@@ -213,7 +213,7 @@ function syncNavigationHighlights(immediateIndicator = false) {
         const onProfile = state.activeView === APP_VIEWS.PROFILE;
         profileBtn.className = `inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition active:scale-[0.97] ${
             onProfile
-                ? 'border-brand-navy bg-brand-navy text-white ring-2 ring-brand-navy/20'
+                ? 'border-primary bg-primary text-white ring-2 ring-primary/20'
                 : 'border-border-subtle bg-brand-navy text-white hover:bg-brand-navy-hover'
         }`;
     }
@@ -226,7 +226,7 @@ function syncNavigationHighlights(immediateIndicator = false) {
             (state.activeView === APP_VIEWS.OWNER_EXPENSE_CATEGORIES && itemView === APP_VIEWS.OWNER_EXPENSES);
 
         btn.className = `flex min-h-[40px] w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
-            active ? 'bg-brand-navy text-white shadow-xs' : 'text-ink hover:bg-app-bg'
+            active ? 'bg-primary text-white shadow-xs' : 'text-ink hover:bg-app-bg'
         }`;
 
         const svgEl = btn.querySelector('svg');
@@ -251,7 +251,7 @@ function syncNavigationHighlights(immediateIndicator = false) {
 
         btn.setAttribute('aria-current', active ? 'page' : 'false');
         btn.className = `relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold whitespace-nowrap transition active:scale-[0.96] ${
-            active ? 'text-brand-navy' : 'text-ink-muted hover:text-ink'
+            active ? 'text-primary' : 'text-ink-muted hover:text-ink'
         }`;
 
         if (active) {
@@ -357,7 +357,7 @@ function mountShell() {
                 class="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-surface/95 backdrop-blur-xs lg:hidden"
             >
                 <div class="relative mx-auto grid max-w-lg grid-cols-4">
-                    <div id="bottom-nav-indicator" class="pointer-events-none absolute top-0 left-0 h-[3px] rounded-b-full bg-brand-navy opacity-0"></div>
+                    <div id="bottom-nav-indicator" class="pointer-events-none absolute top-0 left-0 h-[3px] rounded-b-full bg-primary opacity-0"></div>
                     ${mobileItems
                         .map(
                             (item) => `
@@ -494,10 +494,10 @@ function renderToast() {
 
     const colorCls =
         state.toast.type === 'error'
-            ? 'border-red-200 bg-red-50 text-red-900'
+            ? 'border-rose-200 bg-rose-50 text-rose-900'
             : state.toast.type === 'info'
-              ? 'border-blue-200 bg-blue-50 text-brand-navy'
-              : 'border-green-200 bg-green-50 text-success';
+              ? 'border-sky-200 bg-sky-50 text-sky-900'
+              : 'border-emerald-200 bg-emerald-50 text-emerald-900';
 
     toastOutlet.innerHTML = `
         <div class="mb-4 rounded-xl border px-4 py-3 text-sm font-medium shadow-sm ${colorCls}" role="status">

@@ -56,7 +56,7 @@ const TOP_FIELD_LABELS = {
     catatan: 'Catatan Pesanan',
     kendaraan: 'Daftar Kendaraan',
     layanan: 'Pilihan Layanan',
-    expected_version: 'Sinkronisasi Data',
+    expected_version: 'Pembaruan Data',
     konfirmasi_hari_libur: 'Konfirmasi Hari Libur',
 };
 
@@ -292,7 +292,7 @@ export function renderVehicleServiceCard({
                                 <option value="">${addOnTariffs.length > 0 ? '+ Pilih layanan tambahan...' : 'Tidak ada layanan tambahan'}</option>
                                 ${addOnTariffs.map((t) => `
                                     <option value="${t.id_harga}">
-                                        ${escapeHtml(t.layanan?.nama_layanan || 'Add-On')} — ${escapeHtml(formatRupiah(t.harga_dasar))}${selectedCounts.has(Number(t.id_harga)) ? ' (dipilih)' : ''}
+                                        ${escapeHtml(t.layanan?.nama_layanan || 'Tambahan')} — ${escapeHtml(formatRupiah(t.harga_dasar))}${selectedCounts.has(Number(t.id_harga)) ? ' (dipilih)' : ''}
                                     </option>
                                 `).join('')}
                             </select>
@@ -327,8 +327,8 @@ export function renderVehicleServiceCard({
                                             <div class="min-w-0 flex-1">
                                                 <div class="flex flex-wrap items-center gap-1.5">
                                                     <span class="text-sm font-semibold text-ink">${escapeHtml(tariff?.layanan?.nama_layanan || 'Layanan')}</span>
-                                                    <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${tipe === 'tambahan' ? 'bg-slate-100 text-brand-navy' : 'bg-accent-soft text-accent'}">${escapeHtml(tipe)}</span>
-                                                    ${isAdjusted ? '<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-warning ring-1 ring-inset ring-amber-600/20">Disesuaikan</span>' : ''}
+                                                    <span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${tipe === 'tambahan' ? 'border-slate-200 bg-slate-100 text-slate-700' : 'border-teal-200 bg-teal-50 text-teal-800'}">${escapeHtml(tipe)}</span>
+                                                    ${isAdjusted ? '<span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">Disesuaikan</span>' : ''}
                                                 </div>
                                                 <p class="mt-0.5 text-xs text-ink-muted tabular-nums">
                                                     Tarif dasar: ${escapeHtml(formatRupiah(basePrice))}${tariff ? ` · Batas: ${escapeHtml(formatRupiah(minPrice))} – ${escapeHtml(formatRupiah(maxPrice))}` : ''}

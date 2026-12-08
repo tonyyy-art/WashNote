@@ -103,7 +103,7 @@ export function mountProfileView(container, onSessionEnded) {
                 <div data-motion-card class="wn-card-navy p-5 sm:p-6">
                     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-center gap-4">
-                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-lg font-bold text-white">
+                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white">
                                 ${escapeHtml(getInitials(profile?.nama_lengkap))}
                             </div>
                             <div class="min-w-0">
@@ -113,15 +113,15 @@ export function mountProfileView(container, onSessionEnded) {
                                         ${escapeHtml(profile?.peran || '-')}
                                     </span>
                                 </div>
-                                <p class="mt-0.5 font-mono text-xs text-blue-100/80">@${escapeHtml(profile?.username || '-')}</p>
+                                <p class="mt-0.5 font-mono text-xs text-slate-300">@${escapeHtml(profile?.username || '-')}</p>
                             </div>
                         </div>
                         <div>${badgeStatusAktif(Boolean(profile?.status_aktif))}</div>
                     </div>
                     ${!ownerMode ? `
-                        <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-white/10 px-3.5 py-2.5 text-xs text-blue-50">
+                        <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-white/10 px-3.5 py-2.5 text-xs text-slate-100">
                             ${iconSvg('shield', 'mt-0.5 h-4 w-4 text-teal-200')}
-                            <span>Akses terbatas pada operasional pesanan, antrean, dan pembayaran. Hubungi Owner untuk perubahan tarif atau akun.</span>
+                            <span>Akses kasir mencakup transaksi pesanan, antrean cuci, dan pembayaran. Hubungi Owner untuk pengaturan tarif atau akun.</span>
                         </div>
                     ` : ''}
                 </div>
@@ -183,8 +183,8 @@ export function mountProfileView(container, onSessionEnded) {
 
                 <form id="change-pass-form" data-motion-reveal class="wn-card space-y-4 p-5 sm:p-6">
                     <div>
-                        <h2 class="text-base font-bold text-ink">Keamanan & Ubah Kata Sandi</h2>
-                        <p class="mt-1 text-xs text-ink-muted">Sesi login aktif akan berakhir setelah kata sandi diperbarui.</p>
+                        <h2 class="text-base font-bold text-ink">Ubah Kata Sandi</h2>
+                        <p class="mt-1 text-xs text-ink-muted">Anda perlu masuk kembali setelah kata sandi diubah.</p>
                     </div>
                     ${renderPasswordField('prof-cur-pass', 'Kata Sandi Saat Ini', 'Masukkan kata sandi saat ini')}
                     ${renderPasswordField('prof-new-pass', 'Kata Sandi Baru (Min. 8 karakter)', 'Minimal 8 karakter')}
@@ -196,8 +196,8 @@ export function mountProfileView(container, onSessionEnded) {
 
                 <div data-motion-reveal class="wn-card flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h3 class="text-sm font-bold text-ink">Akhiri Sesi</h3>
-                        <p class="mt-0.5 text-xs text-ink-muted">Keluar dari perangkat ini dan cabut token autentikasi aktif.</p>
+                        <h3 class="text-sm font-bold text-ink">Keluar dari Akun</h3>
+                        <p class="mt-0.5 text-xs text-ink-muted">Akhiri sesi pada perangkat ini dengan aman.</p>
                     </div>
                     <button id="prof-logout-btn" type="button" class="wn-btn-danger w-full gap-2 sm:w-auto">
                         ${iconSvg('logout', 'h-4 w-4')}

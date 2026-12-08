@@ -201,7 +201,7 @@ export function showToast(message, type = 'success') {
 
 export function navigateTo(view, options = {}) {
     if (OWNER_ONLY_VIEWS.has(view) && !isOwner()) {
-        showToast('Anda tidak memiliki hak akses ke halaman khusus Owner.', 'error');
+        showToast('Halaman ini khusus untuk Owner.', 'error');
         state.activeView = APP_VIEWS.DASHBOARD;
         state.historyIndex = 0;
         syncBrowserUrl(APP_VIEWS.DASHBOARD, null, true, 0);
@@ -210,7 +210,7 @@ export function navigateTo(view, options = {}) {
     }
 
     if (options.unknownRoute) {
-        showToast('Halaman tidak ditemukan, dialihkan ke Beranda.', 'info');
+        showToast('Halaman tidak tersedia, kembali ke Beranda.', 'info');
     }
 
     const prevView = state.activeView;

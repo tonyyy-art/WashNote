@@ -82,7 +82,7 @@ export function mountOwnerReportsView(container) {
 
         return `
             <div class="space-y-5">
-                <form id="report-filter-form" data-motion-card class="wn-card flex flex-col gap-3 p-4 lg:flex-row lg:items-end lg:justify-between">
+                <form id="report-filter-form" data-motion-card class="wn-card flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-end lg:justify-between">
                     <div class="grid gap-3 sm:grid-cols-3 sm:items-end">
                         <div class="min-w-0">
                             <label for="rep-start" class="wn-label">Tanggal Mulai</label>
@@ -103,24 +103,24 @@ export function mountOwnerReportsView(container) {
 
                 ${reportSummary ? `
                     <div class="grid gap-4 lg:grid-cols-3">
-                        <div data-motion-card class="wn-card-navy wn-interactive-card flex flex-col justify-between p-5">
+                        <div data-motion-card class="wn-card-navy wn-interactive-card flex flex-col justify-between p-5 sm:p-6">
                             <div class="flex items-center justify-between gap-2">
-                                <p class="text-xs font-medium text-blue-100/90">Selisih Pendapatan & Pengeluaran</p>
-                                <span class="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-50">${escapeHtml(dateLabel)}</span>
+                                <p class="text-xs font-medium text-slate-300">Selisih Bersih</p>
+                                <span class="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-100">${escapeHtml(dateLabel)}</span>
                             </div>
                             <p class="mt-3 text-2xl font-bold tabular-nums sm:text-3xl">${escapeHtml(`${selisihSign}${formatRupiah(Math.abs(selisih))}`)}</p>
                         </div>
 
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-2">
-                            <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4">
+                            <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4 sm:p-5">
                                 <p class="text-xs font-medium text-ink-muted">Total Pendapatan</p>
                                 <p class="mt-2 text-xl font-bold text-success tabular-nums">${escapeHtml(formatRupiah(reportSummary.total_pendapatan))}</p>
                             </div>
-                            <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4">
+                            <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4 sm:p-5">
                                 <p class="text-xs font-medium text-ink-muted">Total Pengeluaran</p>
                                 <p class="mt-2 text-xl font-bold text-danger tabular-nums">${escapeHtml(formatRupiah(reportSummary.total_pengeluaran))}</p>
                             </div>
-                            <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4">
+                            <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4 sm:p-5">
                                 <p class="text-xs font-medium text-ink-muted">Jumlah Kendaraan</p>
                                 <p class="mt-2 text-xl font-bold text-ink tabular-nums">${reportSummary.jumlah_kendaraan ?? 0}</p>
                             </div>
@@ -211,7 +211,7 @@ export function mountOwnerReportsView(container) {
 
                 ${errorObj && hasAnyData ? renderErrorAlert(errorObj) : ''}
 
-                ${isLoading ? `<div class="wn-card">${renderLoadingState('Memuat laporan keuangan...')}</div>` : errorObj && !hasAnyData ? `
+                ${isLoading ? renderLoadingState('Memuat laporan keuangan...', { variant: 'cards', rows: 3 }) : errorObj && !hasAnyData ? `
                     ${renderEmptyState({
                         kind: 'error',
                         title: 'Gagal memuat laporan keuangan',

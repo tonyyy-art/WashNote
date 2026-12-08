@@ -22,18 +22,18 @@ export function mountLoginView(container, authNotice, onLoggedIn) {
             <div class="flex min-h-screen flex-col justify-center bg-app-bg px-4 py-8 sm:px-6 sm:py-10">
                 <div class="mx-auto w-full max-w-md">
                     <div data-motion-card class="mb-6 text-center">
-                        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-navy text-lg font-bold text-white shadow-sm">
+                        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-white shadow-xs">
                             WN
                         </div>
-                        <p class="text-xs font-semibold tracking-widest text-ink-muted">GALIROSO WASH POS</p>
-                        <h1 class="mt-1 text-2xl font-bold tracking-tight text-ink">Selamat Datang</h1>
-                        <p class="mt-1 text-sm text-ink-muted">Masuk untuk melanjutkan.</p>
+                        <p class="text-xs font-bold tracking-widest text-primary">GALIROSO WASH POS</p>
+                        <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-ink">Selamat Datang</h1>
+                        <p class="mt-1 text-sm text-ink-muted">Masuk ke akun kasir atau pemilik gerai.</p>
                     </div>
 
-                    <div data-motion-card class="wn-card p-5 shadow-sm sm:p-8">
+                    <div data-motion-card class="wn-card p-5 shadow-xs sm:p-8">
                         ${verifiedRoleLabel ? `
-                            <div class="mb-4 flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-3.5 py-2.5 text-sm font-medium text-success" role="status">
-                                ${iconSvg('checkCircle', 'h-4 w-4 text-success')}
+                            <div class="mb-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm font-medium text-emerald-800" role="status">
+                                ${iconSvg('checkCircle', 'h-4 w-4 text-emerald-700')}
                                 <span>Terverifikasi sebagai ${escapeHtml(verifiedRoleLabel)}</span>
                             </div>
                         ` : ''}
@@ -116,7 +116,7 @@ export function mountLoginView(container, authNotice, onLoggedIn) {
                         </form>
                     </div>
 
-                    <p class="mt-6 text-center text-xs text-ink-muted">Sistem POS Internal • Akses Khusus Staf & Pemilik</p>
+                    <p class="mt-6 text-center text-xs text-ink-muted">WashNote POS • Khusus Staf &amp; Pemilik Gerai</p>
                 </div>
             </div>
         `;
@@ -180,7 +180,7 @@ export function mountLoginView(container, authNotice, onLoggedIn) {
                 const user = res?.data?.user;
 
                 if (!token || !user) {
-                    throw new Error('Respons autentikasi dari server tidak lengkap.');
+                    throw new Error('Data masuk tidak lengkap. Silakan coba lagi.');
                 }
 
                 setAuthenticatedSession(token, user);

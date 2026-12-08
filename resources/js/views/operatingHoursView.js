@@ -98,7 +98,7 @@ export function mountOperatingHoursView(container) {
                     </div>
                 ` : ''}
 
-                ${isLoading ? `<div class="wn-card">${renderLoadingState('Memuat jadwal operasional...')}</div>` : errorObj && weeklyList.length === 0 && exceptionsList.length === 0 ? `
+                ${isLoading ? renderLoadingState('Memuat jadwal operasional...', { variant: 'list', rows: 4 }) : errorObj && weeklyList.length === 0 && exceptionsList.length === 0 ? `
                     ${renderEmptyState({
                         kind: 'error',
                         title: 'Gagal memuat jadwal operasional',
@@ -107,16 +107,16 @@ export function mountOperatingHoursView(container) {
                     })}
                 ` : `
                     <div class="grid gap-6 lg:grid-cols-2">
-                        <div data-motion-card class="wn-card min-w-0 space-y-4 p-4 sm:p-5">
+                        <div data-motion-card class="wn-card min-w-0 space-y-4 p-4 sm:p-6">
                             <div class="flex items-center justify-between">
                                 <h2 class="text-base font-bold text-ink">Jadwal Mingguan</h2>
-                                <span class="text-xs font-semibold ${configComplete ? 'text-success' : 'text-warning'}">${weeklyList.length}/7 hari</span>
+                                <span class="text-xs font-semibold tabular-nums ${configComplete ? 'text-success' : 'text-warning'}">${weeklyList.length}/7 hari</span>
                             </div>
 
                             ${weeklyList.length === 0 ? renderEmptyState({
                                 kind: 'empty',
                                 title: 'Belum ada jadwal mingguan',
-                                message: ownerMode ? 'Tambahkan jadwal 7 hari agar status operasional akurat.' : 'Jadwal operasional belum diatur oleh Owner.',
+                                message: ownerMode ? 'Lengkapi jadwal 7 hari agar status buka akurat.' : 'Jadwal operasional belum diatur oleh Owner.',
                             }) : `
                                 <div class="divide-y divide-border-subtle rounded-lg border border-border-subtle">
                                     ${weeklyList.map((row) => `
@@ -148,7 +148,7 @@ export function mountOperatingHoursView(container) {
                                         <div>
                                             <label for="weekly-hari" class="wn-label">Hari</label>
                                             <select id="weekly-hari" required class="wn-select capitalize">
-                                                ${unconfiguredDays.length > 0 ? unconfiguredDays.map((d) => `<option value="${d}">${escapeHtml(d)}</option>`).join('') : '<option value="" disabled selected>Semua 7 hari sudah terkonfigurasi</option>'}
+                                                ${unconfiguredDays.length > 0 ? unconfiguredDays.map((d) => `<option value="${d}">${escapeHtml(d)}</option>`).join('') : '<option value="" disabled selected>Semua hari sudah diatur</option>'}
                                             </select>
                                         </div>
                                     ` : ''}
@@ -173,20 +173,20 @@ export function mountOperatingHoursView(container) {
                             ` : ''}
                         </div>
 
-                        <div data-motion-card class="wn-card min-w-0 space-y-4 p-4 sm:p-5">
+                        <div data-motion-card class="wn-card min-w-0 space-y-4 p-4 sm:p-6">
                             <h2 class="text-base font-bold text-ink">Pengecualian Tanggal</h2>
 
                             ${exceptionsList.length === 0 ? renderEmptyState({
                                 kind: 'empty',
                                 title: 'Belum ada pengecualian tanggal',
                             }) : `
-                                <div class="divide-y divide-border-subtle rounded-lg border border-border-subtle">
+                                <div class="divide-y divide-border-subtle rounded-xl border border-border-subtle">
                                     ${exceptionsList.map((exc) => `
                                         <div class="flex flex-col gap-2 px-3.5 py-2.5 text-sm sm:flex-row sm:items-start sm:justify-between">
                                             <div class="min-w-0">
                                                 <div class="flex flex-wrap items-center gap-2 font-semibold text-ink">
                                                     <span>${escapeHtml(formatDateIndo(exc.tanggal))}</span>
-                                                    <span class="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${exc.jenis_pengecualian === 'libur' ? 'bg-red-50 text-danger' : 'bg-amber-50 text-warning'}">
+                                                    <span class="rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${exc.jenis_pengecualian === 'libur' ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-amber-200 bg-amber-50 text-amber-800'}">
                                                         ${escapeHtml(exc.jenis_pengecualian === 'libur' ? 'Libur' : 'Jam Khusus')}
                                                     </span>
                                                 </div>

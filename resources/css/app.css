@@ -7,27 +7,27 @@
 @source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    --color-brand-navy: #172B4D;
-    --color-brand-navy-hover: #0F1F3A;
-    --color-primary: #172B4D;
-    --color-primary-hover: #0F1F3A;
-    --color-primary-soft: #EFF3FA;
-    --color-primary-border: #CBD5E1;
+    --color-brand-navy: #0F172A;
+    --color-brand-navy-hover: #1E293B;
+    --color-primary: #0F766E;
+    --color-primary-hover: #115E59;
+    --color-primary-soft: #F0FDFA;
+    --color-primary-border: #99F6E4;
     --color-accent: #0F766E;
     --color-accent-hover: #115E59;
     --color-accent-soft: #F0FDFA;
     --color-accent-border: #99F6E4;
-    --color-app-bg: #F7F8FA;
+    --color-app-bg: #F8FAFC;
     --color-surface: #FFFFFF;
-    --color-ink: #172033;
+    --color-ink: #0F172A;
     --color-ink-muted: #475569;
-    --color-border-subtle: #DCE3EF;
-    --color-success: #15803D;
-    --color-process: #2563EB;
+    --color-border-subtle: #E2E8F0;
+    --color-success: #047857;
+    --color-process: #0369A1;
     --color-warning: #B45309;
-    --color-danger: #B91C1C;
+    --color-danger: #BE123C;
 }
 
 @layer base {
@@ -137,7 +137,7 @@
     }
 
     .wn-btn-primary {
-        @apply inline-flex min-h-[44px] sm:min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white transition active:scale-[0.985] hover:bg-brand-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy disabled:cursor-not-allowed disabled:opacity-55;
+        @apply inline-flex min-h-[44px] sm:min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-xs transition active:scale-[0.985] hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-55;
     }
 
     .wn-btn-dark {

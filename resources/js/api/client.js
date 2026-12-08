@@ -130,7 +130,7 @@ export async function apiRequest(method, path, { body = null, query = null, head
         throw new ApiError({
             status: 0,
             errorCode: 'NETWORK_ERROR',
-            message: 'Tidak dapat terhubung ke server backend. Periksa koneksi jaringan atau server Laravel.',
+            message: 'Koneksi ke server terputus. Periksa jaringan lalu coba lagi.',
         });
     }
 
@@ -160,10 +160,17 @@ export async function apiRequest(method, path, { body = null, query = null, head
     }
 
     if (!response.ok) {
+        const fallbackMessage =
+            response.status === 409
+                ? 'Data baru saja diperbarui oleh pengguna lain. Muat ulang data terbaru.'
+                : response.status === 403
+                  ? 'Anda tidak memiliki akses untuk tindakan ini.'
+                  : 'Gagal memproses permintaan. Silakan coba lagi.';
+
         const error = new ApiError({
             status: response.status,
             errorCode: payload?.error_code ?? null,
-            message: payload?.message || `Permintaan gagal (HTTP ${response.status}).`,
+            message: payload?.message || fallbackMessage,
             errors: payload?.errors ?? null,
             retryAfterSeconds: payload?.retry_after_seconds ?? null,
             data: payload,

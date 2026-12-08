@@ -12,6 +12,7 @@ import {
     iconSvg,
     renderBackButton,
     renderErrorAlert,
+    renderLoadingState,
 } from '../utils/formatters.js';
 import {
     ensureLineUid,
@@ -165,7 +166,7 @@ export function mountOrderDetailView(container, orderId) {
                 return;
             }
             if (err.status === 409 && err.errorCode === 'VERSION_CONFLICT') {
-                showToast('Pesanan baru saja diubah oleh pengguna lain. Data dimuat ulang.', 'info');
+                showToast('Data pesanan baru saja diperbarui oleh pengguna lain. Data dimuat ulang.', 'info');
                 await loadOrder();
                 return;
             }
@@ -232,7 +233,7 @@ export function mountOrderDetailView(container, orderId) {
                 return;
             }
             if (err.status === 409 && err.errorCode === 'VERSION_CONFLICT') {
-                showToast('Pesanan berubah karena pembaruan lain. Data terbaru dimuat ulang.', 'info');
+                showToast('Data pesanan baru saja diperbarui oleh pengguna lain. Muat ulang data terbaru sebelum menyimpan.', 'info');
                 await loadOrder();
                 return;
             }
@@ -331,7 +332,7 @@ export function mountOrderDetailView(container, orderId) {
                 return;
             }
             if (err.status === 409 && err.errorCode === 'VERSION_CONFLICT') {
-                showToast('Pesanan baru diperbarui pengguna lain. Data dimuat ulang.', 'info');
+                showToast('Data pesanan baru saja diperbarui oleh pengguna lain. Data dimuat ulang.', 'info');
                 await loadOrder();
                 return;
             }
@@ -377,12 +378,7 @@ export function mountOrderDetailView(container, orderId) {
             return;
         }
         if (isLoading && !order) {
-            container.innerHTML = `
-                <div data-motion-state class="flex items-center justify-center gap-2 rounded-2xl border border-border-subtle bg-surface p-12 text-sm text-ink-muted">
-                    <span class="h-5 w-5 animate-spin rounded-full border-2 border-brand-navy border-t-transparent"></span>
-                    Memuat detail pesanan...
-                </div>
-            `;
+            container.innerHTML = renderLoadingState('Memuat detail pesanan...', { variant: 'detail' });
             return;
         }
 
@@ -417,15 +413,15 @@ export function mountOrderDetailView(container, orderId) {
                         </p>
                     </div>
                     <div data-motion-card class="wn-card px-4 py-3 text-left sm:text-right">
-                        <p class="text-xs text-ink-muted">Total Tagihan</p>
-                        <p class="text-xl font-bold text-brand-navy tabular-nums">${escapeHtml(formatRupiah(totals.total_harga))}</p>
-                        <p class="text-[11px] text-ink-muted">Utama ${escapeHtml(formatRupiah(totals.subtotal_utama))} • Tambahan ${escapeHtml(formatRupiah(totals.subtotal_tambahan))}</p>
+                        <p class="text-xs font-medium text-ink-muted">Total Tagihan</p>
+                        <p class="text-xl font-bold text-primary tabular-nums">${escapeHtml(formatRupiah(totals.total_harga))}</p>
+                        <p class="text-[11px] text-ink-muted tabular-nums">Utama ${escapeHtml(formatRupiah(totals.subtotal_utama))} • Tambahan ${escapeHtml(formatRupiah(totals.subtotal_tambahan))}</p>
                     </div>
                 </div>
 
                 ${errorObj ? (parsedOrderErr ? renderOrderErrorSummary(parsedOrderErr) : renderErrorAlert(errorObj)) : ''}
 
-                <div role="tablist" aria-label="Bagian detail pesanan" class="flex flex-wrap gap-2 border-b border-border-subtle pb-2">
+                <div role="tablist" aria-label="Bagian detail pesanan" class="flex flex-wrap gap-2 border-b border-border-subtle pb-3">
                     ${[
                         ['detail', 'Status & Rincian'],
                         ['edit', 'Edit Pesanan'],
@@ -438,7 +434,7 @@ export function mountOrderDetailView(container, orderId) {
                             aria-selected="${activeTab === tabId ? 'true' : 'false'}"
                             data-detail-tab="${tabId}"
                             class="min-h-[40px] sm:min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-semibold transition active:scale-[0.985] ${
-                                activeTab === tabId ? 'bg-brand-navy text-white shadow-xs' : 'bg-surface text-ink-muted ring-1 ring-border-subtle hover:bg-app-bg hover:text-ink'
+                                activeTab === tabId ? 'bg-primary text-white shadow-xs' : 'bg-surface text-ink-muted ring-1 ring-border-subtle hover:bg-app-bg hover:text-ink'
                             }"
                         >
                             ${escapeHtml(label)}
@@ -470,13 +466,13 @@ export function mountOrderDetailView(container, orderId) {
                 ` : ''}
 
                 ${isCancelled && order.alasan_pembatalan ? `
-                    <div class="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                    <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-950">
                         <p class="font-semibold">Pesanan Dibatalkan</p>
                         <p class="mt-1 text-xs">Alasan: ${escapeHtml(order.alasan_pembatalan)}</p>
                     </div>
                 ` : ''}
 
-                <p class="text-xs text-ink-muted">Status pesanan mengikuti status cucian setiap kendaraan di bawah ini.</p>
+                <p class="text-xs text-ink-muted">Status pesanan diperbarui otomatis mengikuti status setiap kendaraan di bawah.</p>
 
                 <div class="grid gap-4 lg:grid-cols-2">
                     ${(order.kendaraan || []).map((veh, idx) => `
@@ -498,7 +494,7 @@ export function mountOrderDetailView(container, orderId) {
                                     <li class="flex items-start justify-between gap-2 rounded-xl border border-border-subtle/60 bg-app-bg px-3 py-2 text-xs">
                                         <div>
                                             <span class="font-semibold text-ink">${escapeHtml(det.nama_layanan_snapshot || det.harga_layanan?.layanan?.nama_layanan || 'Layanan')}</span>
-                                            <span class="ml-1.5 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-ink">${escapeHtml(det.tipe_layanan_snapshot || det.harga_layanan?.layanan?.tipe_layanan || 'utama')}</span>
+                                            <span class="ml-1.5 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-ink-muted">${escapeHtml(det.tipe_layanan_snapshot || det.harga_layanan?.layanan?.tipe_layanan || 'utama')}</span>
                                             ${det.alasan_penyesuaian ? `<p class="mt-0.5 text-[11px] text-warning">Penyesuaian: ${escapeHtml(det.alasan_penyesuaian)}</p>` : ''}
                                         </div>
                                         <div class="text-right tabular-nums">
@@ -520,14 +516,15 @@ export function mountOrderDetailView(container, orderId) {
                                                 type="button"
                                                 data-detail-veh-status="${veh.id_kendaraan_pesanan}"
                                                 data-next-status="${st}"
+                                                aria-pressed="${active ? 'true' : 'false'}"
                                                 ${active || isSubmitting ? 'disabled' : ''}
-                                                class="min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition active:scale-[0.97] ${
+                                                class="min-h-[40px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition active:scale-[0.97] ${
                                                     active
                                                         ? st === 'proses'
                                                             ? 'bg-process text-white'
                                                             : st === 'selesai'
                                                               ? 'bg-success text-white'
-                                                              : 'bg-brand-navy text-white'
+                                                              : 'bg-primary text-white'
                                                         : 'border border-border-subtle bg-surface text-ink hover:bg-app-bg disabled:opacity-50'
                                                 }"
                                             >
@@ -546,15 +543,15 @@ export function mountOrderDetailView(container, orderId) {
 
     function renderEditTab(isCancelled, isPaid, parsedError = null) {
         if (isCancelled) {
-            return '<div class="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-900">Pesanan yang telah dibatalkan tidak dapat diedit.</div>';
+            return '<div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-950">Pesanan yang sudah dibatalkan tidak dapat diubah.</div>';
         }
 
         return `
             <form id="order-edit-form" novalidate class="space-y-4">
                 ${isPaid ? `
                     <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-                        <p class="font-bold">Pesanan Sudah Dibayar — Edit Penuh Diizinkan</p>
-                        <p class="mt-1">Perubahan kendaraan, layanan, harga akhir, plat nomor, atau catatan wajib disertai alasan audit.</p>
+                        <p class="font-bold">Pesanan Sudah Lunas</p>
+                        <p class="mt-1">Setiap perubahan pada pesanan lunas wajib disertai alasan yang jelas.</p>
                     </div>
                 ` : ''}
 
@@ -601,13 +598,13 @@ export function mountOrderDetailView(container, orderId) {
 
     function renderPaymentTab(isCancelled, isPaid) {
         if (isCancelled) {
-            return '<div class="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-900">Pesanan yang telah dibatalkan tidak dapat menerima pembayaran.</div>';
+            return '<div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-950">Pesanan yang sudah dibatalkan tidak dapat dibayar.</div>';
         }
 
         if (isPaid) {
             const p = order.pembayaran;
             return `
-                <div class="rounded-2xl border border-green-200 bg-surface p-6 shadow-xs">
+                <div class="rounded-2xl border border-emerald-200 bg-surface p-5 shadow-xs sm:p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
                         <h3 class="text-base font-bold text-ink">Bukti Pembayaran Lunas</h3>
                         ${badgePembayaran(p.status_pembayaran)}
@@ -615,7 +612,7 @@ export function mountOrderDetailView(container, orderId) {
                     <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
                         <div><dt class="text-xs text-ink-muted">Metode Pembayaran</dt><dd class="font-semibold uppercase text-ink">${escapeHtml(p.metode_pembayaran)}</dd></div>
                         <div><dt class="text-xs text-ink-muted">Waktu Penerimaan</dt><dd class="font-semibold text-ink">${escapeHtml(formatDateTimeWib(p.waktu_penerimaan))}</dd></div>
-                        <div><dt class="text-xs text-ink-muted">Pendapatan Tagihan (Omzet)</dt><dd class="font-bold text-success tabular-nums">${escapeHtml(formatRupiah(p.jumlah_dibayar))}</dd></div>
+                        <div><dt class="text-xs text-ink-muted">Total Tagihan</dt><dd class="font-bold text-success tabular-nums">${escapeHtml(formatRupiah(p.jumlah_dibayar))}</dd></div>
                         <div><dt class="text-xs text-ink-muted">Uang Diterima</dt><dd class="font-semibold text-ink tabular-nums">${escapeHtml(formatRupiah(p.uang_diterima ?? p.jumlah_dibayar))}</dd></div>
                         <div><dt class="text-xs text-ink-muted">Kembalian</dt><dd class="font-semibold text-ink tabular-nums">${escapeHtml(formatRupiah(p.kembalian ?? 0))}</dd></div>
                     </dl>
@@ -626,8 +623,8 @@ export function mountOrderDetailView(container, orderId) {
         return `
             <form id="payment-form" class="wn-card max-w-lg space-y-4 p-5 shadow-xs sm:p-6">
                 <div>
-                    <h3 class="text-base font-bold text-ink">Catat Pembayaran Penuh</h3>
-                    <p class="mt-1 text-xs text-ink-muted">Total tagihan wajib dilunasi sekaligus sebesar <strong class="text-ink">${escapeHtml(formatRupiah(totals.total_harga))}</strong>. Pembayaran non-tunai (QRIS/Transfer) harus tepat sebesar total tagihan.</p>
+                    <h3 class="text-base font-bold text-ink">Catat Pembayaran</h3>
+                    <p class="mt-1 text-xs text-ink-muted">Total tagihan <strong class="text-ink tabular-nums">${escapeHtml(formatRupiah(totals.total_harga))}</strong>. Pembayaran QRIS/Transfer wajib pas sesuai tagihan.</p>
                 </div>
 
                 <div>
@@ -658,10 +655,10 @@ export function mountOrderDetailView(container, orderId) {
         }
 
         return `
-            <form id="cancel-order-form" class="max-w-lg space-y-4 rounded-2xl border border-red-200 bg-surface p-5 shadow-xs sm:p-6">
+            <form id="cancel-order-form" class="max-w-lg space-y-4 rounded-2xl border border-rose-200 bg-surface p-5 shadow-xs sm:p-6">
                 <div>
-                    <h3 class="text-base font-bold text-danger">Batalkan Pesanan (Soft Void)</h3>
-                    <p class="mt-1 text-xs text-ink-muted">Pesanan tidak dihapus permanen, melainkan ditandai sebagai <strong>Dibatalkan</strong> beserta catatan audit wajib.</p>
+                    <h3 class="text-base font-bold text-danger">Batalkan Pesanan</h3>
+                    <p class="mt-1 text-xs text-ink-muted">Pesanan tetap tersimpan dalam riwayat dengan status <strong>Dibatalkan</strong> beserta alasannya.</p>
                 </div>
                 <div>
                     <label for="cancel-reason" class="wn-label">Alasan Pembatalan (Wajib, min. 5 karakter)</label>

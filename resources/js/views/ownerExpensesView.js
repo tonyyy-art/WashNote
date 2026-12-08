@@ -130,7 +130,7 @@ export function mountOwnerExpensesView(container) {
                                             </div>
                                         </div>
                                         <div class="flex flex-wrap items-center justify-between gap-2">
-                                            ${isVoid ? '<span class="inline-flex items-center rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-danger ring-1 ring-inset ring-red-600/20">Dibatalkan</span>' : badgeStatusAktif(true)}
+                                            ${isVoid ? '<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-800">Dibatalkan</span>' : badgeStatusAktif(true)}
                                             ${!isVoid ? `
                                                 <div class="flex flex-wrap gap-2">
                                                     <button type="button" data-edit-exp="${exp.id_pengeluaran}" class="wn-link inline-flex min-h-[40px] items-center rounded-md border border-accent-border bg-accent-soft px-3 text-xs">Ubah</button>
@@ -167,7 +167,7 @@ export function mountOwnerExpensesView(container) {
                                                     ${isVoid ? escapeHtml(formatRupiah(exp.nominal)) : `- ${escapeHtml(formatRupiah(exp.nominal))}`}
                                                 </td>
                                                 <td class="px-4 py-3">
-                                                    ${isVoid ? '<span class="inline-flex items-center rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-danger ring-1 ring-inset ring-red-600/20">Dibatalkan</span>' : badgeStatusAktif(true)}
+                                                    ${isVoid ? '<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-800">Dibatalkan</span>' : badgeStatusAktif(true)}
                                                 </td>
                                                 <td class="px-4 py-3 text-right space-x-2.5 whitespace-nowrap">
                                                     ${!isVoid ? `
@@ -187,17 +187,17 @@ export function mountOwnerExpensesView(container) {
 
                 <div class="min-w-0">
                     ${cancelling ? `
-                        <form id="exp-cancel-form" class="space-y-3.5 rounded-xl border border-red-200 bg-surface p-5">
+                        <form id="exp-cancel-form" class="space-y-3.5 rounded-2xl border border-rose-200 bg-surface p-5 shadow-xs">
                             <div class="flex items-center justify-between">
                                 <h3 class="text-sm font-bold text-danger">Batalkan Pengeluaran</h3>
                                 <button type="button" id="exp-reset-mode" class="text-xs font-medium text-ink-muted hover:text-ink">Batal</button>
                             </div>
-                            <p class="text-xs text-ink-muted">${escapeHtml(cancelling.deskripsi)} (${escapeHtml(formatRupiah(cancelling.nominal))})</p>
+                            <p class="text-xs text-ink-muted">${escapeHtml(cancelling.deskripsi)} (<span class="tabular-nums">${escapeHtml(formatRupiah(cancelling.nominal))}</span>)</p>
                             <div>
                                 <label for="exp-cancel-reason" class="wn-label">Alasan Pembatalan <span class="text-danger">*</span> <span class="font-normal text-ink-muted">(Min. 5 karakter)</span></label>
-                                <input id="exp-cancel-reason" type="text" required minlength="5" class="wn-input" />
+                                <input id="exp-cancel-reason" type="text" required minlength="5" placeholder="Jelaskan alasan pembatalan" class="wn-input" />
                             </div>
-                            <button type="submit" ${isSubmitting ? 'disabled' : ''} class="wn-btn-danger w-full">Batalkan (Soft Void)</button>
+                            <button type="submit" ${isSubmitting ? 'disabled' : ''} class="wn-btn-danger w-full">Batalkan Pengeluaran</button>
                         </form>
                     ` : activeCategories.length === 0 ? `
                         ${renderEmptyState({
@@ -265,7 +265,7 @@ export function mountOwnerExpensesView(container) {
 
                 ${errorObj && hasAnyData ? renderErrorAlert(errorObj) : ''}
 
-                ${isLoading ? `<div class="wn-card">${renderLoadingState('Memuat daftar pengeluaran...')}</div>` : errorObj && !hasAnyData ? `
+                ${isLoading ? renderLoadingState('Memuat daftar pengeluaran...', { variant: 'list', rows: 4 }) : errorObj && !hasAnyData ? `
                     ${renderEmptyState({
                         kind: 'error',
                         title: 'Gagal memuat pengeluaran',

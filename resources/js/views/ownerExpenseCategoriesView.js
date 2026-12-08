@@ -64,7 +64,7 @@ export function mountOwnerExpenseCategoriesView(container) {
 
                 ${errorObj && expenseCategories.length > 0 ? renderErrorAlert(errorObj) : ''}
 
-                ${isLoading ? `<div class="wn-card">${renderLoadingState('Memuat kategori pengeluaran...')}</div>` : errorObj && expenseCategories.length === 0 ? `
+                ${isLoading ? renderLoadingState('Memuat kategori pengeluaran...', { variant: 'list', rows: 3 }) : errorObj && expenseCategories.length === 0 ? `
                     ${renderEmptyState({
                         kind: 'error',
                         title: 'Gagal memuat kategori pengeluaran',

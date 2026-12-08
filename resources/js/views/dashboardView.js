@@ -170,29 +170,29 @@ export function mountDashboardView(container) {
 
         return `
             <div class="grid gap-4 xl:grid-cols-3">
-                <div data-motion-card class="wn-card wn-interactive-card p-4 sm:p-5 xl:col-span-2">
+                <div data-motion-card class="wn-card wn-interactive-card p-4 sm:p-6 xl:col-span-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-sm font-bold text-ink">Ringkasan Finansial Hari Ini</h2>
-                        <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent ring-1 ring-inset ring-accent-border">Transaksi Lunas</span>
+                        <h2 class="text-sm font-bold text-ink">Keuangan Hari Ini</h2>
+                        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">Transaksi Lunas</span>
                     </div>
 
-                    <div class="mt-3 grid gap-3 sm:grid-cols-3">
-                        <div class="rounded-xl border border-border-subtle bg-app-bg p-3.5">
+                    <div class="mt-3.5 grid gap-3 sm:grid-cols-3">
+                        <div class="rounded-xl border border-border-subtle bg-app-bg p-3.5 sm:p-4">
                             <p class="text-xs font-medium text-ink-muted">Pendapatan</p>
                             <p class="mt-1 whitespace-nowrap text-lg font-bold text-success tabular-nums">${escapeHtml(formatRupiah(ownerTodayFinance.total_pendapatan))}</p>
                         </div>
-                        <div class="rounded-xl border border-border-subtle bg-app-bg p-3.5">
-                            <p class="text-xs font-medium text-ink-muted">Pengeluaran Aktif</p>
+                        <div class="rounded-xl border border-border-subtle bg-app-bg p-3.5 sm:p-4">
+                            <p class="text-xs font-medium text-ink-muted">Pengeluaran</p>
                             <p class="mt-1 whitespace-nowrap text-lg font-bold text-danger tabular-nums">${escapeHtml(formatRupiah(ownerTodayFinance.total_pengeluaran))}</p>
                         </div>
-                        <div class="wn-card-navy p-3.5">
-                            <p class="text-xs font-medium text-blue-100/90">Selisih</p>
+                        <div class="wn-card-navy p-3.5 sm:p-4">
+                            <p class="text-xs font-medium text-slate-300">Selisih Bersih</p>
                             <p class="mt-1 whitespace-nowrap text-lg font-bold tabular-nums">${escapeHtml(`${selisihPrefix}${formatRupiah(Math.abs(selisih))}`)}</p>
                         </div>
                     </div>
                 </div>
 
-                <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4 sm:p-5">
+                <div data-motion-card class="wn-card wn-interactive-card flex flex-col justify-between p-4 sm:p-6">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-bold text-ink">Pintasan Manajemen</h2>
                     </div>
@@ -274,41 +274,52 @@ export function mountDashboardView(container) {
 
                 ${summary ? `
                     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-3.5 sm:p-4">
+                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-4 sm:p-5">
                             <div class="flex items-center justify-between gap-1 text-xs font-medium text-ink-muted">
                                 <span>Antrean Aktif</span>
-                                <span class="rounded-lg bg-app-bg p-1.5 text-brand-navy">${iconSvg('clock', 'h-4 w-4')}</span>
+                                <span class="rounded-xl border border-teal-200/70 bg-teal-50 p-1.5 text-primary">${iconSvg('clock', 'h-4 w-4')}</span>
                             </div>
-                            <p class="mt-2.5 text-2xl font-bold text-ink tabular-nums">${summary.antrean_aktif_total ?? 0}</p>
+                            <p class="mt-3 text-2xl font-bold text-ink tabular-nums">${summary.antrean_aktif_total ?? 0}</p>
                         </div>
-                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-3.5 sm:p-4">
+                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-4 sm:p-5">
                             <div class="flex items-center justify-between gap-1 text-xs font-medium text-ink-muted">
                                 <span>Belum Dibayar</span>
-                                <span class="rounded-lg bg-amber-50 p-1.5 text-warning">${iconSvg('wallet', 'h-4 w-4')}</span>
+                                <span class="rounded-xl border border-amber-200/70 bg-amber-50 p-1.5 text-warning">${iconSvg('wallet', 'h-4 w-4')}</span>
                             </div>
-                            <p class="mt-2.5 text-2xl font-bold text-warning tabular-nums">${summary.belum_dibayar_count ?? 0}</p>
+                            <p class="mt-3 text-2xl font-bold text-warning tabular-nums">${summary.belum_dibayar_count ?? 0}</p>
                         </div>
-                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-3.5 sm:p-4">
+                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-4 sm:p-5">
                             <div class="flex items-center justify-between gap-1 text-xs font-medium text-ink-muted">
-                                <span>Kendaraan Aktif</span>
-                                <span class="rounded-lg bg-blue-50 p-1.5 text-process">${iconSvg('car', 'h-4 w-4')}</span>
+                                <span>Status Kendaraan</span>
+                                <span class="rounded-xl border border-sky-200/70 bg-sky-50 p-1.5 text-process">${iconSvg('car', 'h-4 w-4')}</span>
                             </div>
-                            <p class="mt-2.5 text-base font-bold text-ink tabular-nums sm:text-lg">
-                                ${summary.kendaraan_menunggu_count ?? 0} M • ${summary.kendaraan_proses_count ?? 0} P • ${summary.kendaraan_selesai_count ?? 0} S
-                            </p>
+                            <div class="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-xs text-ink-muted tabular-nums">
+                                <span><strong class="text-base font-bold text-ink">${summary.kendaraan_menunggu_count ?? 0}</strong> Antre</span>
+                                <span><strong class="text-base font-bold text-sky-700">${summary.kendaraan_proses_count ?? 0}</strong> Proses</span>
+                                <span><strong class="text-base font-bold text-emerald-700">${summary.kendaraan_selesai_count ?? 0}</strong> Siap</span>
+                            </div>
                         </div>
-                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-3.5 sm:p-4">
+                        <div data-motion-card class="wn-card wn-interactive-card flex min-w-0 flex-col justify-between p-4 sm:p-5">
                             <div class="flex items-center justify-between gap-1 text-xs font-medium text-ink-muted">
-                                <span>Pesanan</span>
-                                <span class="rounded-lg bg-green-50 p-1.5 text-success">${iconSvg('receipt', 'h-4 w-4')}</span>
+                                <span>Pesanan Hari Ini</span>
+                                <span class="rounded-xl border border-emerald-200/70 bg-emerald-50 p-1.5 text-success">${iconSvg('receipt', 'h-4 w-4')}</span>
                             </div>
-                            <p class="mt-2.5 text-2xl font-bold text-success tabular-nums">${summary.hari_ini_total_pesanan ?? 0}</p>
+                            <p class="mt-3 text-2xl font-bold text-success tabular-nums">${summary.hari_ini_total_pesanan ?? 0}</p>
                         </div>
+                    </div>
+                ` : isLoading ? `
+                    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                        ${Array.from({ length: 4 }).map(() => `
+                            <div class="animate-pulse rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs sm:p-5">
+                                <div class="h-3 w-20 rounded bg-slate-200"></div>
+                                <div class="mt-3.5 h-7 w-14 rounded bg-slate-200"></div>
+                            </div>
+                        `).join('')}
                     </div>
                 ` : ''}
 
                 <div data-motion-reveal class="wn-card overflow-hidden">
-                    <div class="border-b border-border-subtle p-4">
+                    <div class="border-b border-border-subtle p-4 sm:p-5">
                         <div class="mb-3 flex items-center justify-between">
                             <h2 class="text-sm font-bold text-ink">Antrean Aktif</h2>
                         </div>
@@ -317,13 +328,14 @@ export function mountDashboardView(container) {
                                 <input
                                     id="dash-search-input"
                                     type="search"
+                                    aria-label="Cari nomor nota atau plat nomor"
                                     value="${escapeHtml(search)}"
-                                    placeholder="Cari nomor nota (#TRX-...) atau plat nomor..."
+                                    placeholder="Cari nomor nota atau plat nomor..."
                                     class="wn-input"
                                 />
                             </div>
                             <div class="sm:w-64">
-                                <select id="dash-payment-select" class="wn-select">
+                                <select id="dash-payment-select" aria-label="Filter status pembayaran" class="wn-select">
                                     <option value="" ${paymentFilter === '' ? 'selected' : ''}>Semua Status Pembayaran</option>
                                     <option value="belum_dibayar" ${paymentFilter === 'belum_dibayar' ? 'selected' : ''}>Belum Dibayar</option>
                                     <option value="sudah_dibayar" ${paymentFilter === 'sudah_dibayar' ? 'selected' : ''}>Sudah Dibayar (Berjalan)</option>
@@ -335,9 +347,9 @@ export function mountDashboardView(container) {
                         </form>
                     </div>
 
-                    ${errorObj && items.length > 0 ? `<div class="p-4">${renderErrorAlert(errorObj)}</div>` : ''}
+                    ${errorObj && items.length > 0 ? `<div class="p-4 sm:p-5">${renderErrorAlert(errorObj)}</div>` : ''}
 
-                    ${isLoading ? renderLoadingState('Memuat antrean aktif...') : errorObj && items.length === 0 ? `
+                    ${isLoading ? `<div class="p-4 sm:p-5">${renderLoadingState('Memuat antrean aktif...', { variant: 'list', rows: 3 })}</div>` : errorObj && items.length === 0 ? `
                         <div class="p-4">
                             ${renderEmptyState({
                                 kind: 'error',
@@ -356,10 +368,11 @@ export function mountDashboardView(container) {
                             })}
                         </div>
                     ` : items.length === 0 ? `
-                        <div class="p-4">
+                        <div class="p-4 sm:p-5">
                             ${renderEmptyState({
                                 kind: 'empty',
                                 title: 'Belum ada antrean aktif',
+                                message: 'Pesanan yang baru masuk akan tampil di sini.',
                                 actionsHtml: '<button id="dash-empty-create-btn" type="button" class="wn-btn-primary">+ Buat Pesanan</button>',
                             })}
                         </div>
@@ -384,15 +397,15 @@ export function mountDashboardView(container) {
         const vehicles = order.kendaraan || [];
 
         return `
-            <div class="wn-interactive-card p-4 transition hover:bg-app-bg/60">
+            <div class="wn-interactive-card p-4 transition hover:bg-app-bg/60 sm:p-5">
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                     <div class="min-w-0 space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-mono text-sm font-bold text-ink">${escapeHtml(order.nomor_nota || `#${order.id_pesanan}`)}</span>
+                            <span class="font-mono text-sm font-bold text-ink tabular-nums">${escapeHtml(order.nomor_nota || `#${order.id_pesanan}`)}</span>
                             ${badgePesanan(order.status_pesanan)}
                             ${badgePembayaran(payStatus)}
-                            ${order.pada_hari_libur ? '<span class="rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-medium text-danger">Hari Libur</span>' : ''}
-                            ${order.di_luar_jam_operasional && !order.pada_hari_libur ? '<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-warning">Luar Jam</span>' : ''}
+                            ${order.pada_hari_libur ? '<span class="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-800">Hari Libur</span>' : ''}
+                            ${order.di_luar_jam_operasional && !order.pada_hari_libur ? '<span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">Luar Jam</span>' : ''}
                         </div>
                         <p class="text-xs text-ink-muted">
                             Dibuat: ${escapeHtml(formatDateTimeWib(order.waktu_pesanan))} • Kasir: ${escapeHtml(order.pengguna?.nama_lengkap || '-')}
@@ -435,7 +448,7 @@ export function mountDashboardView(container) {
                                     <div class="min-w-0">
                                         <p class="text-xs font-semibold text-ink">
                                             ${escapeHtml(veh.nama_kategori_snapshot || 'Kendaraan')}
-                                            ${veh.plat_nomor ? `<span class="ml-1.5 rounded bg-slate-200 px-1.5 py-0.5 font-mono text-[11px] text-ink">${escapeHtml(veh.plat_nomor)}</span>` : '<span class="ml-1 text-[11px] font-normal text-ink-muted">(tanpa plat)</span>'}
+                                            ${veh.plat_nomor ? `<span class="ml-1.5 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink">${escapeHtml(veh.plat_nomor)}</span>` : '<span class="ml-1 text-[11px] font-normal text-ink-muted">(tanpa plat)</span>'}
                                         </p>
                                         <p class="mt-0.5 text-[11px] text-ink-muted">${escapeHtml(servicesSummary)}</p>
                                     </div>
@@ -451,10 +464,11 @@ export function mountDashboardView(container) {
                                                 data-veh-id="${veh.id_kendaraan_pesanan}"
                                                 data-veh-status="${targetStatus}"
                                                 data-order-id="${order.id_pesanan}"
+                                                aria-pressed="${isCurrent ? 'true' : 'false'}"
                                                 ${isCurrent || isBusy ? 'disabled' : ''}
                                                 class="min-h-[40px] sm:min-h-[34px] rounded-lg px-2.5 py-1 text-[11px] font-semibold transition active:scale-[0.97] ${
                                                     isCurrent
-                                                        ? 'bg-brand-navy text-white'
+                                                        ? 'bg-primary text-white'
                                                         : 'border border-border-subtle bg-surface text-ink hover:bg-primary-soft disabled:opacity-50'
                                                 }"
                                             >

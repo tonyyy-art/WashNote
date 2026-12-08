@@ -192,56 +192,56 @@ export function todayWibDateString() {
 
 export function badgePesanan(status) {
     const map = {
-        berjalan: ['Berjalan', 'bg-blue-50 text-process ring-blue-600/20'],
-        selesai: ['Selesai', 'bg-green-50 text-success ring-green-600/20'],
-        dibatalkan: ['Dibatalkan', 'bg-red-50 text-danger ring-red-600/20'],
+        berjalan: ['Berjalan', 'border border-sky-200 bg-sky-50 text-sky-800'],
+        selesai: ['Selesai', 'border border-emerald-200 bg-emerald-50 text-emerald-800'],
+        dibatalkan: ['Dibatalkan', 'border border-rose-200 bg-rose-50 text-rose-800'],
     };
 
-    const [label, cls] = map[status] ?? [status || '-', 'bg-slate-100 text-ink-muted ring-slate-500/20'];
+    const [label, cls] = map[status] ?? [status || '-', 'border border-slate-200 bg-slate-100 text-slate-700'];
 
-    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}">${escapeHtml(label)}</span>`;
+    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}">${escapeHtml(label)}</span>`;
 }
 
 export function badgeKendaraan(status) {
     const map = {
-        menunggu: ['Menunggu', 'bg-slate-100 text-ink-muted ring-slate-600/20'],
-        proses: ['Sedang Diproses', 'bg-blue-50 text-process ring-blue-600/20'],
-        selesai: ['Selesai Cuci', 'bg-green-50 text-success ring-green-600/20'],
+        menunggu: ['Menunggu', 'border border-slate-200 bg-slate-100 text-slate-700'],
+        proses: ['Sedang Diproses', 'border border-sky-200 bg-sky-50 text-sky-800'],
+        selesai: ['Selesai Cuci', 'border border-emerald-200 bg-emerald-50 text-emerald-800'],
     };
 
-    const [label, cls] = map[status] ?? [status || '-', 'bg-slate-100 text-ink-muted ring-slate-500/20'];
+    const [label, cls] = map[status] ?? [status || '-', 'border border-slate-200 bg-slate-100 text-slate-700'];
 
-    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}">${escapeHtml(label)}</span>`;
+    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}">${escapeHtml(label)}</span>`;
 }
 
 export function badgePembayaran(status) {
     const map = {
-        belum_dibayar: ['Belum Dibayar', 'bg-amber-50 text-warning ring-amber-600/20'],
-        sudah_dibayar: ['Sudah Dibayar', 'bg-green-50 text-success ring-green-600/20'],
+        belum_dibayar: ['Belum Dibayar', 'border border-amber-200 bg-amber-50 text-amber-800'],
+        sudah_dibayar: ['Sudah Dibayar', 'border border-emerald-200 bg-emerald-50 text-emerald-800'],
     };
 
-    const [label, cls] = map[status] ?? [status || '-', 'bg-slate-100 text-ink-muted ring-slate-500/20'];
+    const [label, cls] = map[status] ?? [status || '-', 'border border-slate-200 bg-slate-100 text-slate-700'];
 
-    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}">${escapeHtml(label)}</span>`;
+    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}">${escapeHtml(label)}</span>`;
 }
 
 export function badgeOperasional(status) {
     const map = {
-        dalam_jam: ['Buka', 'bg-green-50 text-success ring-green-600/20'],
-        di_luar_jam: ['Di Luar Jam Buka', 'bg-amber-50 text-warning ring-amber-600/20'],
-        hari_libur: ['Hari Libur', 'bg-red-50 text-danger ring-red-600/20'],
-        belum_dikonfigurasi: ['Jadwal Belum Lengkap', 'bg-slate-100 text-ink-muted ring-slate-500/20'],
+        dalam_jam: ['Buka', 'border border-emerald-200 bg-emerald-50 text-emerald-800'],
+        di_luar_jam: ['Di Luar Jam Buka', 'border border-amber-200 bg-amber-50 text-amber-800'],
+        hari_libur: ['Hari Libur', 'border border-rose-200 bg-rose-50 text-rose-800'],
+        belum_dikonfigurasi: ['Jadwal Belum Lengkap', 'border border-slate-200 bg-slate-100 text-slate-700'],
     };
 
-    const [label, cls] = map[status] ?? [status || '-', 'bg-slate-100 text-ink-muted ring-slate-500/20'];
+    const [label, cls] = map[status] ?? [status || '-', 'border border-slate-200 bg-slate-100 text-slate-700'];
 
-    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cls}">${escapeHtml(label)}</span>`;
+    return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${cls}">${escapeHtml(label)}</span>`;
 }
 
 export function badgeStatusAktif(isAktif) {
     return isAktif
-        ? '<span class="inline-flex items-center rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-success ring-1 ring-inset ring-green-600/20">Aktif</span>'
-        : '<span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-ink-muted ring-1 ring-inset ring-slate-500/20">Nonaktif</span>';
+        ? '<span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Aktif</span>'
+        : '<span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">Nonaktif</span>';
 }
 
 export function renderBackButton({ id, label = 'Kembali', cls = '' }) {
@@ -298,28 +298,128 @@ export function renderPaginationBar(paginator, dataAttr, countLabel = '') {
     `;
 }
 
-export function renderLoadingState(message = 'Memuat data...') {
+export function renderLoadingState(message = 'Memuat data...', { variant = 'list', rows = 3 } = {}) {
+    if (variant === 'cards') {
+        return `
+            <div data-motion-state role="status" aria-label="${escapeHtml(message)}" class="space-y-4">
+                <span class="sr-only">${escapeHtml(message)}</span>
+                <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    ${Array.from({ length: 4 })
+                        .map(
+                            () => `
+                                <div class="animate-pulse rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs sm:p-5">
+                                    <div class="h-3 w-20 rounded bg-slate-200"></div>
+                                    <div class="mt-3 h-7 w-16 rounded bg-slate-200"></div>
+                                </div>
+                            `
+                        )
+                        .join('')}
+                </div>
+                <div class="space-y-3">
+                    ${Array.from({ length: rows })
+                        .map(
+                            () => `
+                                <div class="animate-pulse rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs sm:p-5">
+                                    <div class="flex items-center justify-between gap-4">
+                                        <div class="space-y-2">
+                                            <div class="h-4 w-36 rounded bg-slate-200"></div>
+                                            <div class="h-3 w-48 rounded bg-slate-100"></div>
+                                        </div>
+                                        <div class="h-6 w-20 rounded-full bg-slate-200"></div>
+                                    </div>
+                                </div>
+                            `
+                        )
+                        .join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    if (variant === 'detail') {
+        return `
+            <div data-motion-state role="status" aria-label="${escapeHtml(message)}" class="space-y-4">
+                <span class="sr-only">${escapeHtml(message)}</span>
+                <div class="animate-pulse rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="h-5 w-44 rounded bg-slate-200"></div>
+                            <div class="h-3 w-56 rounded bg-slate-100"></div>
+                        </div>
+                        <div class="h-8 w-28 rounded-xl bg-slate-200"></div>
+                    </div>
+                    <div class="mt-5 grid gap-3 sm:grid-cols-3">
+                        <div class="h-16 rounded-xl bg-slate-100"></div>
+                        <div class="h-16 rounded-xl bg-slate-100"></div>
+                        <div class="h-16 rounded-xl bg-slate-100"></div>
+                    </div>
+                </div>
+                <div class="animate-pulse rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs sm:p-6">
+                    <div class="h-4 w-32 rounded bg-slate-200"></div>
+                    <div class="mt-4 space-y-3">
+                        <div class="h-14 rounded-xl bg-slate-100"></div>
+                        <div class="h-14 rounded-xl bg-slate-100"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
     return `
-        <div data-motion-state class="flex items-center justify-center gap-2.5 p-10 text-sm text-ink-muted">
-            <span class="h-4 w-4 animate-spin rounded-full border-2 border-brand-navy border-t-transparent"></span>
-            <span>${escapeHtml(message)}</span>
+        <div data-motion-state role="status" aria-label="${escapeHtml(message)}" class="space-y-3">
+            <span class="sr-only">${escapeHtml(message)}</span>
+            ${Array.from({ length: rows })
+                .map(
+                    () => `
+                        <div class="animate-pulse rounded-2xl border border-border-subtle bg-surface p-4 shadow-xs sm:p-5">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="space-y-2">
+                                    <div class="h-4 w-40 rounded bg-slate-200"></div>
+                                    <div class="h-3 w-56 rounded bg-slate-100"></div>
+                                </div>
+                                <div class="h-6 w-20 rounded-full bg-slate-200"></div>
+                            </div>
+                        </div>
+                    `
+                )
+                .join('')}
         </div>
     `;
 }
 
-export function renderEmptyState({ kind = 'empty', title, message = '', actionsHtml = '' }) {
+export function renderEmptyState({ kind = 'empty', title, message = '', actionsHtml = '', icon = '' }) {
     const toneMap = {
-        empty: 'border-border-subtle bg-app-bg/70 text-ink',
-        filtered: 'border-border-subtle bg-app-bg/70 text-ink',
-        error: 'border-red-200 bg-red-50/70 text-red-900',
-        prerequisite: 'border-amber-200 bg-amber-50/70 text-amber-900',
+        empty: {
+            box: 'border-border-subtle bg-surface text-ink shadow-xs',
+            iconWrap: 'border-border-subtle bg-app-bg text-ink-muted',
+            defaultIcon: 'receipt',
+        },
+        filtered: {
+            box: 'border-border-subtle bg-surface text-ink shadow-xs',
+            iconWrap: 'border-border-subtle bg-app-bg text-ink-muted',
+            defaultIcon: 'receipt',
+        },
+        error: {
+            box: 'border-rose-200 bg-rose-50/70 text-rose-950',
+            iconWrap: 'border-rose-200 bg-white text-rose-700',
+            defaultIcon: 'alertCircle',
+        },
+        prerequisite: {
+            box: 'border-amber-200 bg-amber-50/70 text-amber-950',
+            iconWrap: 'border-amber-200 bg-white text-amber-700',
+            defaultIcon: 'clock',
+        },
     };
-    const toneCls = toneMap[kind] ?? toneMap.empty;
+    const tone = toneMap[kind] ?? toneMap.empty;
+    const iconName = icon || tone.defaultIcon;
 
     return `
-        <div data-motion-state class="rounded-xl border ${toneCls} p-6 text-center sm:p-8">
+        <div data-motion-state class="rounded-2xl border ${tone.box} p-6 text-center sm:p-8">
+            <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border ${tone.iconWrap}">
+                ${iconSvg(iconName, 'h-5 w-5')}
+            </div>
             <p class="text-sm font-semibold">${escapeHtml(title)}</p>
-            ${message ? `<p class="mt-1 text-xs ${kind === 'error' || kind === 'prerequisite' ? 'opacity-95' : 'text-ink-muted'}">${escapeHtml(message)}</p>` : ''}
+            ${message ? `<p class="mx-auto mt-1 max-w-md text-xs ${kind === 'error' || kind === 'prerequisite' ? 'opacity-90' : 'text-ink-muted'}">${escapeHtml(message)}</p>` : ''}
             ${actionsHtml ? `<div class="mt-4 flex flex-wrap items-center justify-center gap-2">${actionsHtml}</div>` : ''}
         </div>
     `;

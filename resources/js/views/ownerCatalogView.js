@@ -77,19 +77,19 @@ export function mountOwnerCatalogView(container) {
 
                 ${errorObj && hasAnyData ? renderErrorAlert(errorObj) : ''}
 
-                <div role="tablist" aria-label="Kategori data katalog" class="flex flex-wrap gap-2 border-b border-border-subtle pb-2">
+                <div role="tablist" aria-label="Kategori data katalog" class="flex flex-wrap gap-2 border-b border-border-subtle pb-3">
                     ${[
                         ['categories', `Kategori Kendaraan (${categories.length})`],
                         ['services', `Layanan (${services.length})`],
                         ['tariffs', `Tarif & Batas Harga (${tariffs.length})`],
                     ].map(([tab, label]) => `
-                        <button type="button" role="tab" aria-selected="${activeTab === tab ? 'true' : 'false'}" data-cat-tab="${tab}" class="min-h-[40px] sm:min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-semibold transition active:scale-[0.985] ${activeTab === tab ? 'bg-brand-navy text-white shadow-xs' : 'bg-surface text-ink-muted ring-1 ring-border-subtle hover:bg-app-bg hover:text-ink'}">
+                        <button type="button" role="tab" aria-selected="${activeTab === tab ? 'true' : 'false'}" data-cat-tab="${tab}" class="min-h-[40px] sm:min-h-[38px] rounded-xl px-3.5 py-2 text-xs font-semibold transition active:scale-[0.985] ${activeTab === tab ? 'bg-primary text-white shadow-xs' : 'bg-surface text-ink-muted ring-1 ring-border-subtle hover:bg-app-bg hover:text-ink'}">
                             ${escapeHtml(label)}
                         </button>
                     `).join('')}
                 </div>
 
-                ${isLoading ? `<div class="wn-card">${renderLoadingState('Memuat katalog layanan...')}</div>` : errorObj && !hasAnyData ? `
+                ${isLoading ? renderLoadingState('Memuat katalog layanan...', { variant: 'list', rows: 4 }) : errorObj && !hasAnyData ? `
                     ${renderEmptyState({
                         kind: 'error',
                         title: 'Gagal memuat katalog & tarif',
@@ -218,7 +218,7 @@ export function mountOwnerCatalogView(container) {
                                             <p class="font-semibold text-ink">${escapeHtml(srv.nama_layanan)}</p>
                                             ${srv.deskripsi ? `<p class="text-xs text-ink-muted">${escapeHtml(srv.deskripsi)}</p>` : ''}
                                         </div>
-                                        <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase ${srv.tipe_layanan === 'tambahan' ? 'bg-slate-100 text-brand-navy' : 'bg-accent-soft text-accent'}">${escapeHtml(srv.tipe_layanan || 'utama')}</span>
+                                        <span class="shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase ${srv.tipe_layanan === 'tambahan' ? 'border-slate-200 bg-slate-100 text-slate-700' : 'border-teal-200 bg-teal-50 text-teal-800'}">${escapeHtml(srv.tipe_layanan || 'utama')}</span>
                                     </div>
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         ${badgeStatusAktif(Boolean(srv.status_aktif))}
@@ -248,7 +248,7 @@ export function mountOwnerCatalogView(container) {
                                                 ${srv.deskripsi ? `<div class="text-xs text-ink-muted">${escapeHtml(srv.deskripsi)}</div>` : ''}
                                             </td>
                                             <td class="px-4 py-3">
-                                                <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${srv.tipe_layanan === 'tambahan' ? 'bg-slate-100 text-brand-navy' : 'bg-accent-soft text-accent'}">${escapeHtml(srv.tipe_layanan || 'utama')}</span>
+                                                <span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase ${srv.tipe_layanan === 'tambahan' ? 'border-slate-200 bg-slate-100 text-slate-700' : 'border-teal-200 bg-teal-50 text-teal-800'}">${escapeHtml(srv.tipe_layanan || 'utama')}</span>
                                             </td>
                                             <td class="px-4 py-3">${badgeStatusAktif(Boolean(srv.status_aktif))}</td>
                                             <td class="px-4 py-3 text-right space-x-2.5">
@@ -276,7 +276,7 @@ export function mountOwnerCatalogView(container) {
                         <label for="srv-tipe" class="wn-label">Tipe Layanan</label>
                         <select id="srv-tipe" class="wn-select">
                             <option value="utama" ${editing?.tipe_layanan !== 'tambahan' ? 'selected' : ''}>Utama</option>
-                            <option value="tambahan" ${editing?.tipe_layanan === 'tambahan' ? 'selected' : ''}>Tambahan (Add-On)</option>
+                            <option value="tambahan" ${editing?.tipe_layanan === 'tambahan' ? 'selected' : ''}>Tambahan</option>
                         </select>
                     </div>
                     <div>
@@ -304,7 +304,7 @@ export function mountOwnerCatalogView(container) {
                         <div class="p-4">
                             ${renderEmptyState({
                                 kind: missingPrereq ? 'prerequisite' : 'empty',
-                                title: missingPrereq ? 'Prasyarat tarif belum terpenuhi' : 'Belum ada tarif layanan',
+                                title: missingPrereq ? 'Kategori & layanan belum lengkap' : 'Belum ada tarif layanan',
                                 message: missingPrereq
                                     ? 'Aktifkan minimal 1 kategori kendaraan dan 1 layanan terlebih dahulu.'
                                     : 'Tambahkan tarif dasar dan batas harga pada formulir di samping.',
